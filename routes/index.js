@@ -2,6 +2,7 @@ var utils = require('../utils');
 var mongoose = require('mongoose');
 var Todo = mongoose.model('Todo');
 var User = mongoose.model('User');
+var crypto = require('crypto');
 // TODO:
 var hms = require('humanize-ms');
 var ms = require('ms');
@@ -327,7 +328,7 @@ const users = [
   // You know password for the user.
   { name: 'user', password: 'pwd' },
   // You don't know password for the admin.
-  { name: 'admin', password: Math.random().toString(32), canDelete: true },
+  { name: 'admin', password: crypto.randomBytes(16).toString('hex'), canDelete: true },
 ];
 
 let messages = [];
